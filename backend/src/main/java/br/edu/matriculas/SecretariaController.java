@@ -59,7 +59,10 @@ class SecretariaController {
     @PutMapping("/disciplinas")
     Disciplina salvarDisciplina(@RequestBody Disciplina disciplina) {
         exigir(preenchido(disciplina.codigo()) && preenchido(disciplina.nome()), "Informe código e nome.");
-        return banco.save(new Disciplina(disciplina.codigo().trim(), disciplina.nome().trim()));
+        String codigo = disciplina.codigo().trim();
+        exigir(codigo.matches("[a-zA-Z0-9._-]{1,40}") && !codigo.equals(".") && !codigo.equals(".."),
+                "Use de 1 a 40 letras, números, pontos, traços ou sublinhados no código da disciplina.");
+        return banco.save(new Disciplina(codigo, disciplina.nome().trim()));
     }
 
     @GetMapping("/cursos")
